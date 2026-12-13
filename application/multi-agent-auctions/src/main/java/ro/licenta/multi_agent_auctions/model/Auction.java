@@ -3,6 +3,8 @@ package ro.licenta.multi_agent_auctions.model;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import jakarta.validation.constraints.*;
+
 
 @Entity //entitate ce urmeaza a fi salvata in BD
 @Table (name = "auctions")
@@ -12,13 +14,30 @@ public class Auction {
     @GeneratedValue(strategy = GenerationType.IDENTITY) //generare identificator
 
     private Long id;
+
+    @NotBlank
+    @Size(min = 3, max = 100)
     private String title;
+
+    @NotBlank
     private String description;
+
+    @NotNull
+    @DecimalMin(value = "0.01")
     private BigDecimal startingPrice;
+
+    @NotNull
+    @DecimalMin(value = "0.01")
     private BigDecimal currentPrice;
+
+    @NotNull
     private LocalDateTime startTime;
+
+    @NotNull
     private LocalDateTime endTime;
-    private String status = "ACTIVE";
+
+    @Enumerated(EnumType.STRING)
+    private AuctionStatus status;
 
     public Auction() {}
     public Long getId() {return id;}
@@ -35,7 +54,14 @@ public class Auction {
     public void setStartTime(LocalDateTime startTime) {this.startTime = startTime;}
     public LocalDateTime getEndTime() {return endTime;}
     public void setEndTime(LocalDateTime endTime) {this.endTime = endTime;}
-    public String getStatus() {return status;}
-    public void setStatus(String status) {this.status = status;}
+    public AuctionStatus getStatus() {return status;}
+    public void setStatus(AuctionStatus status) {this.status = status;}
+
+    @AssertTrue(message = "Data de sfarsit trebuie sa fie ulterioara datei de inceput")
+    public boolean isEndTimeAfterStartTime() {
+        if (startTime == null || endTime == null)
+            return true;
+        return endTime.isAfter(startTime);
+    }
 
 }

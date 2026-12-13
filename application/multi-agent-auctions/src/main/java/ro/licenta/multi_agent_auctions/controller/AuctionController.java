@@ -1,5 +1,6 @@
 package ro.licenta.multi_agent_auctions.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import ro.licenta.multi_agent_auctions.model.Auction;
 import ro.licenta.multi_agent_auctions.service.AuctionService;
@@ -17,7 +18,7 @@ public class AuctionController {
 
     //CREATE
     @PostMapping //cereri POST
-    public Auction createAuction(@RequestBody Auction auction) {
+    public Auction createAuction(@Valid @RequestBody Auction auction) {
         return auctionService.createAuction(auction);
     }
 
@@ -42,7 +43,7 @@ public class AuctionController {
 
     //UPDATE
     @PutMapping("/{id}")
-    public  Auction updateAuction(@PathVariable Long id, @RequestBody Auction auction) {
+    public  Auction updateAuction(@PathVariable Long id, @Valid @RequestBody Auction auction) {
         return auctionService.updateAuction(id, auction);
     }
 }
