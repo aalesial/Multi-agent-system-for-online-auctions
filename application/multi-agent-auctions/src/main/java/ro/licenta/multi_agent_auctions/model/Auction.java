@@ -7,7 +7,7 @@ import jakarta.validation.constraints.*;
 
 
 @Entity //entitate ce urmeaza a fi salvata in BD
-@Table (name = "auctions")
+@Table (name = "Auctions")
 
 public class Auction {
     @Id //primary key
