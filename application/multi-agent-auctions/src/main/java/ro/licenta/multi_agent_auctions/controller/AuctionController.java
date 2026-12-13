@@ -39,4 +39,10 @@ public class AuctionController {
         auctionService.deleteAuction(id);
     }
 
+
+    //UPDATE
+    @PutMapping("/{id}")
+    public  Auction updateAuction(@PathVariable Long id, @RequestBody Auction auction) {
+        return auctionService.updateAuction(id, auction);
+    }
 }

@@ -29,4 +29,18 @@ public class AuctionService {
     public void deleteAuction(Long id) {
         auctionRepository.deleteById(id);
     }
+
+    public Auction updateAuction(Long id, Auction updatedAuction) {
+        Auction auction = getAuctionById(id);
+
+        auction.setTitle(updatedAuction.getTitle());
+        auction.setDescription(updatedAuction.getDescription());
+        auction.setStartingPrice(updatedAuction.getStartingPrice());
+        auction.setCurrentPrice(updatedAuction.getCurrentPrice());
+        auction.setStartTime(updatedAuction.getStartTime());
+        auction.setEndTime(updatedAuction.getEndTime());
+        auction.setStatus(updatedAuction.getStatus());
+
+        return auctionRepository.save(auction);
+    }
 }
