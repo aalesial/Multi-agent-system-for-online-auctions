@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import ro.licenta.multi_agent_auctions.model.*;
 import ro.licenta.multi_agent_auctions.service.BidService;
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/bids") //adresa de baza controller
@@ -16,7 +17,7 @@ public class BidController {
 
         //CREATE
         @PostMapping("/auctions/{auctionId}")
-        public Bid placeBid(@PathVariable Long auctionId, @RequestBody Bid bid) {
+        public Bid placeBid(@PathVariable Long auctionId, @Valid @RequestBody Bid bid) {
             return bidService.placeBid(auctionId, bid);
         }
 

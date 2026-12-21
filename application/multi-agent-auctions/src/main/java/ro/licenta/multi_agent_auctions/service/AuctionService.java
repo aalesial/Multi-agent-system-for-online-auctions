@@ -15,6 +15,7 @@ public class AuctionService {
     }
 
     public Auction createAuction(Auction auction) {
+        auction.setCurrentPrice(auction.getStartingPrice());
         return auctionRepository.save(auction);
     }
 
