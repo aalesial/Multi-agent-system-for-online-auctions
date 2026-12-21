@@ -7,6 +7,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.transaction.annotation.Transactional;
+import ro.licenta.multi_agent_auctions.exception.BusinessException;
+import ro.licenta.multi_agent_auctions.exception.ResourceNotFoundException;
 
 @Service
 public class BidService {
@@ -20,23 +22,23 @@ public class BidService {
 
     @Transactional
     public Bid placeBid(Long auctionId, Bid bid) {
-        Auction auction = auctionRepository.findById(auctionId).orElseThrow(()-> new RuntimeException("Licitatia nu a fost gasita"));
+        Auction auction = auctionRepository.findById(auctionId).orElseThrow(()-> new ResourceNotFoundException("Licitatia nu a fost gasita"));
 
         if(auction.getStatus() != AuctionStatus.ACTIVE)
-            throw new RuntimeException("Licitatia nu este activa");
+            throw new BusinessException("Licitatia nu este activa");
 
         LocalDateTime now = LocalDateTime.now();
         if(now.isBefore(auction.getStartTime()))
-            throw  new RuntimeException("Licitatia nu a inceput");
+            throw  new BusinessException("Licitatia nu a inceput");
 
-        if(now.isAfter(auction.getEndTime()))
-            throw new RuntimeException("Licitatia s-a incheiat");
+        if(!now.isBefore(auction.getEndTime()))
+            throw new BusinessException("Licitatia s-a incheiat");
 
         if(bid.getAmount() == null || auction.getCurrentPrice() == null)
-            throw new RuntimeException("Oferta si pretul curente trebuie sa fie definite");
+            throw new BusinessException("Oferta si pretul curente trebuie sa fie definite");
 
         if(bid.getAmount().compareTo(auction.getCurrentPrice()) <= 0)
-            throw new RuntimeException("Oferta nu este mai mare decat pretul curent");
+            throw new BusinessException("Oferta nu este mai mare decat pretul curent");
 
         bid.setBidTime(LocalDateTime.now());
         bid.setAuction(auction);

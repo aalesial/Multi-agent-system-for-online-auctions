@@ -1,6 +1,7 @@
 package ro.licenta.multi_agent_auctions.service;
 
 import org.springframework.stereotype.Service;
+import ro.licenta.multi_agent_auctions.exception.ResourceNotFoundException;
 import ro.licenta.multi_agent_auctions.model.Auction;
 import ro.licenta.multi_agent_auctions.repository.AuctionRepository;
 import java.util.List;
@@ -24,7 +25,7 @@ public class AuctionService {
     }
 
     public Auction getAuctionById(Long id) {
-        return  auctionRepository.findById(id).orElseThrow(() -> new RuntimeException("Licitatia nu a fost gasita"));
+        return  auctionRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Licitatia nu a fost gasita"));
     }
 
     public void deleteAuction(Long id) {

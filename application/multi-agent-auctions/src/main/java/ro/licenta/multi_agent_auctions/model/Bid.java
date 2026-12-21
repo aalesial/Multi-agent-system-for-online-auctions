@@ -18,7 +18,6 @@ public class Bid {
     @DecimalMin(value = "0.01")
     private BigDecimal amount;
 
-    @NotNull
     private LocalDateTime bidTime;
 
     @NotNull
